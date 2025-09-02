@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>للوحة التحكم الجديده - Pharmacy School</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #f8f9fa; padding: 20px; }
+        .admin-card { background: white; border-radius: 10px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center mb-4">لوحة تحكم Pharmacy School</h1>
+        
+        <!-- إضافة تصنيف جديد -->
+        <div class="admin-card">
+            <h3>➕ إضافة تخصص جديد</h3>
+            <form action="/admin/add_category" method="POST">
+                <div class="mb-3">
+                    <label>اسم التخصص:</label>
+                    <input type="text" name="name" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label>الرابط (slug):</label>
+                    <input type="text" name="slug" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary">إضافة التخصص</button>
+            </form>
+        </div>
+
+        <!-- إضافة فيديو -->
+        <div class="admin-card">
+            <h3>🎥 إضافة فيديو</h3>
+            <form action="/admin/add_video" method="POST">
+                <div class="mb-3">
+                    <label>اختر التخصص:</label>
+                    <select name="category_id" class="form-control" required>
+                        {% for category in categories %}
+                        <option value="{{ category.id }}">{{ category.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label>عنوان الفيديو:</label>
+                    <input type="text" name="title" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label>كود اليوتيوب:</label>
+                    <input type="text" name="youtube_id" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-success">إضافة الفيديو</button>
+            </form>
+        </div>
+
+        <!-- إضافة مقال -->
+        <div class="admin-card">
+            <h3>📝 إضافة مقال</h3>
+            <form action="/admin/add_article" method="POST">
+                <div class="mb-3">
+                    <label>اختر التخصص:</label>
+                    <select name="category_id" class="form-control" required>
+                        {% for category in categories %}
+                        <option value="{{ category.id }}">{{ category.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label>عنوان المقال:</label>
+                    <input type="text" name="title" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label>محتوى المقال:</label>
+                    <textarea name="content" class="form-control" rows="4" required></textarea>
+                </div>
+                <div class="mb-3">
+                    <label>اسم الصورة (مثال: myimage.jpg):</label>
+                    <input type="text" name="image" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                    <label>وقت القراءة:</label>
+                    <input type="text" name="read_time" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-info">إضافة المقال</button>
+            </form>
+        </div>
+
+        <!-- قائمة التصنيفات الحالية مع الحذف والتحديث -->
+        <div class="admin-card">
+            <h3>📂 إدارة التصنيفات</h3>
+            {% for category in categories %}
+                <div class="border p-3 mb-3">
+                    <h4>{{ category.name }}</h4>
+                    <form action="/admin/delete_category/{{ category.id }}" method="POST" style="display:inline;">
+                        <button type="submit" class="btn btn-danger btn-sm">🗑 حذف التصنيف</button>
+                    </form>
+
+                    <h5 class="mt-3">🎥 الفيديوهات</h5>
+                    <ul>
+                        {% for video in category.videos %}
+                        <li>
+                            {{ video.title }}
+                            <form action="/admin/delete_video/{{ category.id }}/{{ loop.index0 }}" method="POST" style="display:inline;">
+                                <button type="submit" class="btn btn-outline-danger btn-sm">حذف</button>
+                            </form>
+                        </li>
+                        {% endfor %}
+                    </ul>
+
+                    <h5 class="mt-3">📝 المقالات</h5>
+                    <ul>
+                        {% for article in category.articles %}
+                        <li>
+                            {{ article.title }}  
+                            <form action="/admin/delete_article/{{ category.id }}/{{ loop.index0 }}" method="POST" style="display:inline;">
+                                <button type="submit" class="btn btn-outline-danger btn-sm">حذف</button>
+                            </form>
+
+                            <!-- تحديث صورة المقال -->
+                            <form action="/admin/update_article_image/{{ category.id }}/{{ loop.index0 }}" method="POST" style="display:inline;">
+                                <input type="text" name="image" placeholder="newimage.jpg" required>
+                                <button type="submit" class="btn btn-outline-primary btn-sm">📷 تحديث الصورة</button>
+                            </form>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

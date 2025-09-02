@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Pharmacy School{% endblock %}</title>
+    <!-- إضافة كود أدسنس هنا -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+    <!-- ... -->
+</head>
+<body>
+    <!-- محتوى الموقع -->
+    {% block content %}{% endblock %}
+    
+    <!-- إعلانات أدسنس -->
+    <div class="container mt-4">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXX"
+             data-ad-slot="XXXXXXXXXX"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>
+             (adsbygoogle = window.adsbygoogle || []).push({});
+			 {% extends "base.html" %}
+
+{% block title %}Page Title{% endblock %}
+
+{% block content %}
+<!-- محتوى الصفحة -->
+{% endblock %}
+        </script>
+    </div>
+</body>
+</html>

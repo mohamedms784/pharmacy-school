@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الصور - Pharmacy School</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background: #f8f9fa; padding: 20px; }
+        .admin-card { background: white; border-radius: 10px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .image-thumbnail { width: 100px; height: 100px; object-fit: cover; border-radius: 5px; }
+        .nav-tabs .nav-link.active { font-weight: bold; background-color: #f8f9fa; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="text-center mb-4">إدارة الصور - Pharmacy School</h1>
+        
+        <!-- روابط التنقل -->
+        <ul class="nav nav-tabs mb-4">
+            <li class="nav-item">
+                <a class="nav-link" href="/admin">المحتوى</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link active" href="#">إدارة الصور</a>
+            </li>
+        </ul>
+        
+        <!-- عرض الرسائل -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'success' if category == 'success' else 'danger' }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <!-- تبويبات أنواع الصور -->
+        <ul class="nav nav-pills mb-4" id="imagesTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="categories-tab" data-bs-toggle="pill" data-bs-target="#categories" type="button" role="tab">
+                    صور التخصصات
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="articles-tab" data-bs-toggle="pill" data-bs-target="#articles" type="button" role="tab">
+                    صور المقالات
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="icons-tab" data-bs-toggle="pill" data-bs-target="#icons" type="button" role="tab">
+                    الأيقونات
+                </button>
+            </li>
+        </ul>
+        
+        <div class="tab-content" id="imagesTabContent">
+            <!-- صور التخصصات -->
+            <div class="tab-pane fade show active" id="categories" role="tabpanel">
+                <div class="admin-card">
+                    <h3><i class="fas fa-folder me-2"></i>صور التخصصات</h3>
+                    <p class="text-muted">هذه الصور تستخدم كأيقونات للتخصصات المختلفة في الموقع.</p>
+                    
+                    <div class="row mt-4">
+                        {% if images.categories %}
+                            {% for image in images.categories %}
+                            <div class="col-md-3 mb-4">
+                                <div class="card">
+                                    <img src="/{{ image.path }}" class="card-img-top image-thumbnail" alt="{{ image.name }}">
+                                    <div class="card-body">
+                                        <h6 class="card-title">{{ image.name }}</h6>
+                                        <form action="/admin/delete_image/categories/{{ image.name }}" method="POST" 
+                                              onsubmit="return confirm('هل أنت متأكد من حذف هذه الصورة؟')">
+                                            <button type="submit" class="btn btn-danger btn-sm">
+                                                <i class="fas fa-trash me-1"></i> حذف
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="col-12">
+                                <div class="alert alert-info">لا توجد صور في هذا القسم</div>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- صور المقالات -->
+            <div class="tab-pane fade" id="articles" role="tabpanel">
+                <div class="admin-card">
+                    <h3><i class="fas fa-file-image me-2"></i>صور المقالات</h3>
+                    <p class="text-muted">هذه الصور تستخدم كصور لعرض المقالات في الموقع.</p>
+                    
+                    <div class="row mt-4">
+                        {% if images.articles %}
+                            {% for image in images.articles %}
+                            <div class="col-md-3 mb-4">
+                                <div class="card">
+                                    <img src="/{{ image.path }}" class="card-img-top image-thumbnail" alt="{{ image.name }}">
+                                    <div class="card-body">
+                                        <h6 class="card-title">{{ image.name }}</h6>
+                                        <form action="/admin/delete_image/articles/{{ image.name }}" method="POST" 
+                                              onsubmit="return confirm('هل أنت متأكد من حذف هذه الصورة؟')">
+                                            <button type="submit" class="btn btn-danger btn-sm">
+                                                <i class="fas fa-trash me-1"></i> حذف
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="col-12">
+                                <div class="alert alert-info">لا توجد صور في هذا القسم</div>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- الأيقونات -->
+            <div class="tab-pane fade" id="icons" role="tabpanel">
+                <div class="admin-card">
+                    <h3><i class="fas fa-icons me-2"></i>الأيقونات</h3>
+                    <p class="text-muted">هذه الأيقونات تستخدم في مختلف أجزاء الموقع.</p>
+                    
+                    <div class="row mt-4">
+                        {% if images.icons %}
+                            {% for image in images.icons %}
+                            <div class="col-md-3 mb-4">
+                                <div class="card">
+                                    <img src="/{{ image.path }}" class="card-img-top image-thumbnail" alt="{{ image.name }}">
+                                    <div class="card-body">
+                                        <h6 class="card-title">{{ image.name }}</h6>
+                                        <form action="/admin/delete_image/icons/{{ image.name }}" method="POST" 
+                                              onsubmit="return confirm('هل أنت متأكد من حذف هذه الأيقونة؟')">
+                                            <button type="submit" class="btn btn-danger btn-sm">
+                                                <i class="fas fa-trash me-1"></i> حذف
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <div class="col-12">
+                                <div class="alert alert-info">لا توجد أيقونات في هذا القسم</div>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // تفعيل تبويبات الصور
+        const triggerEl = document.querySelector('#imagesTab button[data-bs-target="#categories"]')
+        if (triggerEl) {
+            bootstrap.Tab.getInstance(triggerEl).show()
+        }
+    </script>
+</body>
+</html>
